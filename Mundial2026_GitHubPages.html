@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mundial FIFA 2026</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#222}
+header{
+background:linear-gradient(135deg,#00a651,#0099ff);
+color:white;
+text-align:center;
+padding:70px 20px;
+}
+header h1{font-size:3rem}
+nav{
+background:#0f172a;
+padding:15px;
+text-align:center;
+position:sticky;
+top:0;
+}
+nav a{
+color:white;
+text-decoration:none;
+margin:0 15px;
+font-weight:bold;
+}
+section{
+max-width:1100px;
+margin:25px auto;
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 3px 10px rgba(0,0,0,.15);
+}
+h2{color:#0099ff;margin-bottom:15px}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+}
+.card{
+background:#eef7ff;
+padding:20px;
+border-radius:12px;
+text-align:center;
+}
+.contador{
+font-size:1.8rem;
+font-weight:bold;
+text-align:center;
+padding:20px;
+background:#dcfce7;
+border-radius:12px;
+}
+.gallery img{
+width:100%;
+border-radius:10px;
+}
+footer{
+background:#0f172a;
+color:white;
+text-align:center;
+padding:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚽ Mundial FIFA 2026</h1>
+<p>Proyecto Escolar de Informática</p>
+</header>
+
+<nav>
+<a href="#historia">Historia</a>
+<a href="#campeones">Campeones</a>
+<a href="#contador">Cuenta Regresiva</a>
+<a href="#galeria">Galería</a>
+</nav>
+
+<section id="historia">
+<h2>Historia</h2>
+<p>La Copa Mundial de la FIFA es el torneo de fútbol más importante del planeta. Se celebra cada cuatro años y reúne a las mejores selecciones nacionales.</p>
+</section>
+
+<section id="campeones">
+<h2>Selecciones más ganadoras</h2>
+<div class="grid">
+<div class="card">🇧🇷 Brasil<br><b>5 títulos</b></div>
+<div class="card">🇩🇪 Alemania<br><b>4 títulos</b></div>
+<div class="card">🇮🇹 Italia<br><b>4 títulos</b></div>
+<div class="card">🇦🇷 Argentina<br><b>3 títulos</b></div>
+</div>
+</section>
+
+<section id="contador">
+<h2>⏳ Cuenta regresiva para el Mundial 2026</h2>
+<div id="reloj" class="contador">Cargando...</div>
+</section>
+
+<section id="galeria">
+<h2>Galería</h2>
+<div class="grid gallery">
+<img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800" alt="Fútbol">
+<img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=800" alt="Estadio">
+</div>
+</section>
+
+<section>
+<h2>Datos Curiosos</h2>
+<ul>
+<li>El Mundial 2026 será organizado por Estados Unidos, México y Canadá.</li>
+<li>Participarán 48 selecciones.</li>
+<li>Será la edición más grande de la historia.</li>
+</ul>
+</section>
+
+<footer>
+<p>Proyecto Escolar - Mundial FIFA 2026</p>
+</footer>
+
+<script>
+const fecha = new Date("June 11, 2026 00:00:00").getTime();
+
+setInterval(function(){
+const ahora = new Date().getTime();
+const diferencia = fecha - ahora;
+
+const dias = Math.floor(diferencia/(1000*60*60*24));
+const horas = Math.floor((diferencia%(1000*60*60*24))/(1000*60*60));
+const minutos = Math.floor((diferencia%(1000*60*60))/(1000*60));
+const segundos = Math.floor((diferencia%(1000*60))/1000);
+
+document.getElementById("reloj").innerHTML =
+dias+" días "+horas+" horas "+minutos+" minutos "+segundos+" segundos";
+},1000);
+</script>
+
+</body>
+</html>
